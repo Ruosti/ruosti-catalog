@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "ruosti-catalog"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Каталог приложений Ruosti: Tauri-оболочка над реестром пакетов и rpk"
+
+[lib]
+name = "ruosti_catalog_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.145"
+# default-фичи Tauri включают `x11`: она тянет `gdkx11-sys` (pkg-config
+# `gdk-x11-3.0`), а GTK в образе собран Wayland-only. Оставляем только
+# необходимое: wry (webview), сжатие ресурсов, динамический ACL и D-Bus
+# (его же использует tao для меню/трея на Linux).
+tauri = { version = "2.9", default-features = false, features = [
+    "wry",
+    "compression",
+    "dynamic-acl",
+    "dbus",
+] }
+tokio = { version = "1.47", features = ["process"] }
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+
+[features]
+# Tauri CLI включает эту фичу в production-сборке: фронтенд встраивается в
+# бинарь (`generate_context!`), а не грузится с dev-сервера. При обычной
+# `cargo build` для гостевого образа фича включается явно (см. tools/build.py).
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+strip = true
+lto = true

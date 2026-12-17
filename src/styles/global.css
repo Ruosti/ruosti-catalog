@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* Токены темы Ruosti. */
+:root {
+  --ruosti-bg: #0e1b16;
+  --ruosti-surface: #14241e;
+  --ruosti-surface-raised: #1a2f27;
+  --ruosti-border: #234237;
+  --ruosti-text: #d7e6df;
+  --ruosti-text-dim: #86a99b;
+  --ruosti-accent: #2ecc71;
+  --ruosti-accent-dim: #24995a;
+  --ruosti-error: #e67e22;
+  --ruosti-radius: 10px;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: var(--ruosti-bg);
+  color: var(--ruosti-text);
+  font-family: 'Inter', 'DejaVu Sans', system-ui, sans-serif;
+  font-size: 14px;
+}
+
+button {
+  font: inherit;
+}
