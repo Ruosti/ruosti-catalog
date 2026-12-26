@@ -22,7 +22,7 @@ export function PackageCard({ summary, installedVersion, onOpen, onInstalled }: 
         title="Открыть карточку пакета"
       >
         <span className={styles.icon} aria-hidden="true">
-          {summary.packageId.slice(-1).toUpperCase()}
+          {summary.packageId.split('.').pop()?.slice(0, 2).toUpperCase()}
         </span>
         <span className={styles.names}>
           <span className={styles.id}>{summary.packageId}</span>

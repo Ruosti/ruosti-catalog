@@ -3,13 +3,14 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px;
+  gap: 16px;
+  padding: 18px;
   border: 1px solid var(--ruosti-border);
   border-radius: var(--ruosti-radius);
   background: var(--ruosti-surface);
-  box-shadow: var(--shadow-card);
 }
+.card:hover { border-color: var(--ruosti-accent-dim); }
+.card:nth-child(even) .icon { background: #c7adff; }
 
 .header {
   display: flex;
@@ -29,8 +30,8 @@
   justify-content: center;
   width: 42px;
   height: 42px;
-  border-radius: 8px;
-  background: var(--ruosti-accent-dim);
+  border-radius: 12px;
+  background: #92bdff;
   color: var(--ruosti-bg);
   font-weight: 700;
   font-size: 18px;
@@ -67,6 +68,9 @@
 }
 
 .footer {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--ruosti-border);
+  padding-top: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;

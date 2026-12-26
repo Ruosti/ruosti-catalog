@@ -2,16 +2,17 @@
 
 /* Токены темы Ruosti. */
 :root {
-  --ruosti-bg: #0e1b16;
-  --ruosti-surface: #14241e;
-  --ruosti-surface-raised: #1a2f27;
-  --ruosti-border: #234237;
-  --ruosti-text: #d7e6df;
-  --ruosti-text-dim: #86a99b;
-  --ruosti-accent: #2ecc71;
-  --ruosti-accent-dim: #24995a;
-  --ruosti-error: #e67e22;
-  --ruosti-radius: 10px;
+  color-scheme: dark;
+  --ruosti-bg: #101b2b;
+  --ruosti-surface: #152334;
+  --ruosti-surface-raised: #24394f;
+  --ruosti-border: #38516a;
+  --ruosti-text: #edf5ff;
+  --ruosti-text-dim: #abc0d9;
+  --ruosti-accent: #67e8cb;
+  --ruosti-accent-dim: #46c6b0;
+  --ruosti-error: #ff9195;
+  --ruosti-radius: 14px;
 }
 
 html,
@@ -25,6 +26,11 @@ body,
   font-size: 14px;
 }
 
-button {
+input, button {
   font: inherit;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--ruosti-accent);
+  outline-offset: 3px;
 }
